@@ -9,6 +9,7 @@ This is a local Windows app for ChatGPT (Codex Desktop). Create tasks, schedule 
 [Download the Windows release](https://github.com/Roger96485/Codex-Sweatshop/releases/latest)
 
 ![Codex Sweatshop](docs/screenshot.png)
+
 ## Getting started
 
 Unzip the archive from **Releases**, open **Codex Sweatshop.exe**, and you're ready to go!
