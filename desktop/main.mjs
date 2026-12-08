@@ -17,7 +17,8 @@ const desktopDirectory = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.dirname(desktopDirectory);
 const quitRequested = process.argv.includes('--quit');
 const scheduleTest = !quitRequested && process.argv.includes('--schedule-test');
-const smokeTest = !quitRequested && (process.argv.includes('--smoke-test') || scheduleTest);
+const whipScreenshot = !quitRequested && process.argv.includes('--whip-screenshot');
+const smokeTest = !quitRequested && (process.argv.includes('--smoke-test') || scheduleTest || whipScreenshot);
 
 let mainWindow = null;
 let tray = null;
@@ -331,6 +332,17 @@ async function start() {
       || service.store.data.settings.schedulerEnabled !== true || service.store.data.tasks.length || smokeCodexAttempts || rendererErrors.length) {
       console.error(JSON.stringify({ rendererErrors, smokeCodexAttempts }));
       throw new Error('Desktop entry check failed');
+    }
+    if (whipScreenshot) {
+      const shot = await bounded(import('./whip-screenshot.mjs').then(module => module.captureWhipScreenshot({
+        window: mainWindow, service, screenshotPath: smokeOutputPath(),
+      })), 20_000, 'Whip screenshot timed out');
+      console.log(JSON.stringify({ smokeTest: true, whipScreenshot: true, ...shot,
+        schedulerEnabled: service.store.data.settings.schedulerEnabled,
+        tasks: service.store.data.tasks.length, connected: service.runner.client.status.connected,
+        codexAttempts: smokeCodexAttempts, rendererErrors, smokeDirectory }));
+      await shutdown();
+      return;
     }
     const scheduleTests = scheduleTest
       ? await bounded(import('./schedule-test.mjs').then(module => module.testScheduleUi({ contents, window: mainWindow, service, runtimeCwd,whipFixture:smokeWhip,
