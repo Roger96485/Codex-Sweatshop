@@ -42,6 +42,8 @@ Click the whip toggle in the upper-right corner to enable **Whip**. Configure yo
 
 In Codex Desktop, click an empty input box and press **Ctrl+Alt+W** to summon the whip. Swing your mouse quickly to whip Codex and select your favorite motivational message. Press **Esc** to cancel.
 
+![Whip](docs/whip.png)
+
 When you're done whipping, your chosen message is sent to Codex as a prompt. Codex will work hard under your encouragement.
 
 **Whip**'s assets and inspiration come from **GitFrog1111**'s **OpenWhip** project: [GitFrog1111/OpenWhip](https://github.com/GitFrog1111/OpenWhip).
