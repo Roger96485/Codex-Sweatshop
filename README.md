@@ -8,12 +8,7 @@ This is a local Windows app for ChatGPT (Codex Desktop). Create tasks, schedule 
 
 [Download the Windows release](https://github.com/Roger96485/Codex-Sweatshop/releases/latest)
 
-## Screenshot
-
-![Codex Sweatshop running on Windows — schedule timeline and task workspace](docs/screenshot.png)
-
-*Actual Windows desktop app UI, captured by the project's isolated Electron smoke test. The test uses no Codex account or live tasks.*
-
+![Codex Sweatshop](docs/screenshot.png)
 ## Getting started
 
 Unzip the archive from **Releases**, open **Codex Sweatshop.exe**, and you're ready to go!
