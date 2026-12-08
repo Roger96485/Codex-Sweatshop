@@ -11,10 +11,11 @@ const supplied = name => {
   if (!process.argv[index + 1] || process.argv[index + 1].startsWith('--')) throw new Error(`${name} 缺少路径`);
   return path.resolve(process.argv[index + 1]);
 };
+const whipScreenshot = process.argv.includes('--whip-screenshot');
 const packaged = supplied('--exe');
 const executable = packaged ?? path.join(root, 'node_modules', 'electron', 'dist', 'electron.exe');
 const output = supplied('--smoke-output') ?? path.join(root, 'test-results', packaged ? 'desktop-packaged.png' : 'desktop.png');
-const args = [...(packaged ? [] : [root]), '--smoke-test', '--smoke-output', output];
+const args = [...(packaged ? [] : [root]), '--smoke-test', ...(whipScreenshot ? ['--whip-screenshot'] : []), '--smoke-output', output];
 await fs.access(executable);
 const env = { ...process.env };
 delete env.ELECTRON_RUN_AS_NODE;
@@ -43,7 +44,8 @@ for (const directory of directories) {
 if (stdout.trim()) console.log(stdout.trim());
 const report = reports[0];
 if (result !== 0 || timedOut || reports.length !== 1 || report.schedulerEnabled !== true
-  || report.codexAttempts !== 0 || report.rendererErrors.length !== 0 || report.connected !== false || report.tasks !== 0) {
+  || report.codexAttempts !== 0 || report.rendererErrors.length !== 0 || report.connected !== false || report.tasks !== 0
+  || (whipScreenshot && report.whipScreenshot !== true)) {
   if (stderr.trim()) console.error(stderr.trim());
   throw new Error(timedOut ? '桌面检查超时' : `桌面检查失败（退出码 ${result}）`);
 }
