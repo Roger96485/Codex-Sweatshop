@@ -21,6 +21,13 @@ jobs:
           cache: npm
       - name: Install desktop dependencies
         run: npm ci
+      - name: Ensure Electron binary is installed
+        shell: pwsh
+        run: |
+          if (-not (Test-Path 'node_modules/electron/dist/electron.exe')) {
+            node node_modules/electron/install.js
+          }
+          if (-not (Test-Path 'node_modules/electron/dist/electron.exe')) { throw 'Electron binary is missing' }
       - name: Capture real Electron window
         shell: pwsh
         run: npm run test:desktop -- --smoke-output "$env:GITHUB_WORKSPACE\docs\screenshot.png"
@@ -37,5 +44,6 @@ jobs:
           git add docs/screenshot.png
           if (-not (git diff --cached --quiet)) {
             git commit -m "docs: capture real Windows desktop screenshot"
+            git pull --rebase origin main
             git push
           }
