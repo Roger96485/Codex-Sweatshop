@@ -31,17 +31,22 @@ jobs:
       - name: Capture real Electron window
         shell: pwsh
         run: npm run test:desktop -- --smoke-output "$env:GITHUB_WORKSPACE\docs\screenshot.png"
+      - name: Capture Whip overlay with preset prompt
+        shell: pwsh
+        run: npm run test:desktop -- --whip-screenshot --smoke-output "$env:GITHUB_WORKSPACE\docs\whip.png"
       - name: Verify captured PNG
         shell: pwsh
         run: |
           $screenshot = Get-Item "docs/screenshot.png" -ErrorAction Stop
           if ($screenshot.Length -lt 10000) { throw "Screenshot appears empty" }
+          $whip = Get-Item "docs/whip.png" -ErrorAction Stop
+          if ($whip.Length -lt 10000) { throw "Whip capture appears empty" }
       - name: Commit screenshot
         shell: pwsh
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/screenshot.png
+          git add docs/screenshot.png docs/whip.png
           if (-not (git diff --cached --quiet)) {
             git commit -m "docs: capture real Windows desktop screenshot"
             git pull --rebase origin main
