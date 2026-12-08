@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import path from 'node:path';
 import { desktopCapturer, screen } from 'electron';
 
 // Captures the real on-screen composition of the native app and its transparent
@@ -65,7 +66,7 @@ export async function captureWhipScreenshot({ window, service, screenshotPath })
   const screenshot = capture.thumbnail;
   const size = screenshot.getSize();
   assert.ok(size.width >= 900 && size.height >= 600, 'The Windows desktop capture is unexpectedly small');
-  await fs.mkdir(new URL('.', `file:///${screenshotPath.replaceAll('\\','/')}`), { recursive: true }).catch(() => {});
+  await fs.mkdir(path.dirname(screenshotPath), { recursive: true });
   await fs.writeFile(screenshotPath, screenshot.toPNG());
   return { presetQuestion, screenshotSize: size, screenshot: screenshotPath };
 }
